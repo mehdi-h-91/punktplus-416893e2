@@ -1,0 +1,8 @@
+# Punkt – Roadmap
+
+- [x] Feeds from Austrian news outlets (ORF, Standard, Presse, Kurier, Kleine, SN, APA-OTS)
+- [x] Topic photos for articles without a picture
+- [x] Full set of portal sections (Politik, Österreich, Welt, Wirtschaft, Sport, Kultur, Chronik, Wissenschaft, Gesundheit, Digital, Klima, Mobilität, Leben)
+- [x] Design system, home page, section pages, article page, sources page
+- [x] Tests for section sorting and photo matching; verify in browser
+- [x] Every article shows a short text; missing photos are searched by the article's own names/terms (topic photo only as last resort)
