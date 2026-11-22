@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { Fragment } from "react";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { LatestList, LeadStory, SectionHeading, StoryCard } from "@/components/news/ArticleCards";
+import { AdSlot } from "@/components/ads/AdSlot";
 import { newsQuery } from "@/lib/news/queries";
 import { RESSORTS } from "@/lib/news/ressorts";
 import type { Article } from "@/lib/news/types";
@@ -72,6 +74,7 @@ function HomePage() {
     <>
       <Ticker articles={articles.slice(0, 12)} />
       <div className="mx-auto max-w-7xl px-4 pt-8">
+        <AdSlot placement="top" className="mb-8" />
         <h1 className="sr-only">Punkt – aktuelle Nachrichten aus Österreich</h1>
         <section className="grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-6">{lead && <LeadStory article={lead} />}</div>
@@ -87,21 +90,24 @@ function HomePage() {
               </h2>
             </div>
             <LatestList articles={latest} />
+            <AdSlot placement="sidebar" className="mt-8" />
           </aside>
         </section>
 
-        {RESSORTS.map((r) => {
+        {RESSORTS.filter((r) => articles.some((a) => a.ressort === r.slug && !shown.has(a.id))).map((r, index) => {
           const items = articles.filter((a) => a.ressort === r.slug && !shown.has(a.id)).slice(0, 4);
-          if (items.length === 0) return null;
           return (
-            <section key={r.slug} className="mt-14">
-              <SectionHeading title={r.name} to={r.slug} />
-              <div className="mt-5 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-                {items.map((a) => (
-                  <StoryCard key={a.id} article={a} size="sm" />
-                ))}
-              </div>
-            </section>
+            <Fragment key={r.slug}>
+              {index > 0 && index % 3 === 0 && <AdSlot placement="feed" className="mt-14" />}
+              <section className="mt-14">
+                <SectionHeading title={r.name} to={r.slug} />
+                <div className="mt-5 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+                  {items.map((a) => (
+                    <StoryCard key={a.id} article={a} size="sm" />
+                  ))}
+                </div>
+              </section>
+            </Fragment>
           );
         })}
       </div>

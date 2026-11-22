@@ -1,6 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { LeadStory, StoryCard, StoryRow } from "@/components/news/ArticleCards";
+import { AdSlot } from "@/components/ads/AdSlot";
 import { ressortQuery } from "@/lib/news/queries";
 import { getRessort } from "@/lib/news/ressorts";
 
@@ -47,6 +48,8 @@ function RessortPage() {
         <p className="mt-2 text-muted-foreground">{ressort.description}</p>
       </header>
 
+      <AdSlot placement="top" className="mt-8" />
+
       {!lead ? (
         <p className="py-20 text-center text-muted-foreground">
           In diesem Ressort gibt es gerade keine aktuellen Meldungen.
@@ -70,6 +73,7 @@ function RessortPage() {
               ))}
             </section>
           )}
+          <AdSlot placement="feed" className="mt-14" />
           {more.length > 0 && (
             <section className="mt-14">
               <div className="rule-thick pt-2">

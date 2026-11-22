@@ -35,3 +35,4 @@ use the editor.
 - Article photo order: outlet photo (RSS media or page og:image, unwrapping branded share wrappers) → Wikimedia Commons search on the article's own names/terms (`image-search.server.ts`) → topic image in `public/images/themen/` chosen by `classifyArticle`. Keeps every story illustrated with the closest match available.
 - Section sorting and photo keywords live in `src/lib/news/classify.ts` and are covered by `classify.test.ts`; adding a section means updating `RessortSlug`, `ressorts.ts` and the classify maps together.
 - Punkt shows title, short text and photo only and always links to the original article, because full texts belong to the outlets.
+- Ads: Google AdSense is configured only in `src/lib/ads.ts` (publisher ID + optional unit IDs); `AdSlot` renders units, the root head loads the script and `/ads.txt` is generated from the same ID, so ads switch on/off from one place and preview-only placeholders never reach the published site.

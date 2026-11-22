@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteFooter, SiteHeader } from "../components/news/SiteChrome";
+import { ADSENSE_CLIENT, adsEnabled, adsenseScriptUrl } from "../lib/ads";
 
 function NotFoundComponent() {
   return (
@@ -87,7 +88,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:site_name", content: "Punkt" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      ...(adsEnabled ? [{ name: "google-adsense-account", content: ADSENSE_CLIENT }] : []),
     ],
+    scripts: adsEnabled
+      ? [{ src: adsenseScriptUrl(ADSENSE_CLIENT), async: true, crossOrigin: "anonymous" as const }]
+      : [],
     links: [
       {
         rel: "stylesheet",

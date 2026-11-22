@@ -6,3 +6,5 @@
 - [x] Design system, home page, section pages, article page, sources page
 - [x] Tests for section sorting and photo matching; verify in browser
 - [x] Every article shows a short text; missing photos are searched by the article's own names/terms (topic photo only as last resort)
+- [x] Google AdSense ad spots (home, sections, articles) + ads.txt — waiting for the publisher ID to go live
+- [ ] Article page: show up to 1400 characters of text from the outlet's page

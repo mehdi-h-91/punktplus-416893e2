@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdsDottxtRouteImport } from './routes/ads[.]txt'
 import { Route as QuellenRouteImport } from './routes/quellen'
 import { Route as ArtikelIdRouteImport } from './routes/artikel.$id'
 import { Route as RessortSlugRouteImport } from './routes/ressort.$slug'
@@ -17,6 +18,11 @@ import { Route as RessortSlugRouteImport } from './routes/ressort.$slug'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdsDottxtRoute = AdsDottxtRouteImport.update({
+  id: '/ads.txt',
+  path: '/ads.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const QuellenRoute = QuellenRouteImport.update({
@@ -37,12 +43,14 @@ const RessortSlugRoute = RessortSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ads.txt': typeof AdsDottxtRoute
   '/quellen': typeof QuellenRoute
   '/artikel/$id': typeof ArtikelIdRoute
   '/ressort/$slug': typeof RessortSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/ads.txt': typeof AdsDottxtRoute
   '/quellen': typeof QuellenRoute
   '/artikel/$id': typeof ArtikelIdRoute
   '/ressort/$slug': typeof RessortSlugRoute
@@ -50,20 +58,28 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ads.txt': typeof AdsDottxtRoute
   '/quellen': typeof QuellenRoute
   '/artikel/$id': typeof ArtikelIdRoute
   '/ressort/$slug': typeof RessortSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/quellen' | '/artikel/$id' | '/ressort/$slug'
+  fullPaths: '/' | '/ads.txt' | '/quellen' | '/artikel/$id' | '/ressort/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/quellen' | '/artikel/$id' | '/ressort/$slug'
-  id: '__root__' | '/' | '/quellen' | '/artikel/$id' | '/ressort/$slug'
+  to: '/' | '/ads.txt' | '/quellen' | '/artikel/$id' | '/ressort/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/ads.txt'
+    | '/quellen'
+    | '/artikel/$id'
+    | '/ressort/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdsDottxtRoute: typeof AdsDottxtRoute
   QuellenRoute: typeof QuellenRoute
   ArtikelIdRoute: typeof ArtikelIdRoute
   RessortSlugRoute: typeof RessortSlugRoute
@@ -76,6 +92,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ads.txt': {
+      id: '/ads.txt'
+      path: '/ads.txt'
+      fullPath: '/ads.txt'
+      preLoaderRoute: typeof AdsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/quellen': {
@@ -104,6 +127,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdsDottxtRoute: AdsDottxtRoute,
   QuellenRoute: QuellenRoute,
   ArtikelIdRoute: ArtikelIdRoute,
   RessortSlugRoute: RessortSlugRoute,

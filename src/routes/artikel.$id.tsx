@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { ExternalLink } from "lucide-react";
+import { AdSlot } from "@/components/ads/AdSlot";
 import { ArticleImage } from "@/components/news/ArticleImage";
 import { StoryCard } from "@/components/news/ArticleCards";
 import { Button } from "@/components/ui/button";
@@ -76,6 +77,8 @@ function ArticlePage() {
           <p className="lede mt-8 text-muted-foreground">Für diese Meldung liegt noch keine Zusammenfassung vor.</p>
         )}
 
+        <AdSlot placement="article" className="mt-10" />
+
         <div className="mt-10 border-l-4 border-primary bg-card p-6">
           <p className="text-sm text-muted-foreground">
             Den vollständigen Artikel hat {article.sourceName} veröffentlicht.
@@ -88,8 +91,10 @@ function ArticlePage() {
         </div>
       </article>
 
+      <AdSlot placement="feed" className="mx-auto mt-14 max-w-3xl" />
+
       {related.length > 0 && (
-        <section className="mt-20">
+        <section className="mt-14">
           <div className="rule-thick pt-2">
             <h2 className="headline text-2xl">
               Mehr aus {ressort?.name ?? "diesem Ressort"}
