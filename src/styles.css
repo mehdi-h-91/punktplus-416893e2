@@ -9,9 +9,9 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Punkt design system — "Wiener Zeitungspapier":
- * warm newsprint paper, deep ink, one Austrian red accent (the Punkt).
- * Sharp corners, hairline rules, a news serif for headlines and a grotesk for UI.
+ * Punkt design system — "Rot-Weiß":
+ * pure white paper, Austrian red as the lead color (masthead, nav, rules, accents),
+ * deep ink only for body text. Sharp corners, news serif headlines, grotesk UI.
  */
 
 @theme inline {
@@ -64,30 +64,30 @@
 
 :root {
   --radius: 0.125rem;
-  --paper: oklch(0.972 0.01 85);
+  --paper: oklch(1 0 0);
   --ink: oklch(0.19 0.012 60);
   --background: var(--paper);
   --foreground: var(--ink);
-  --card: oklch(0.985 0.007 85);
+  --card: oklch(1 0 0);
   --card-foreground: var(--ink);
-  --popover: oklch(0.985 0.007 85);
+  --popover: oklch(1 0 0);
   --popover-foreground: var(--ink);
   --primary: oklch(0.54 0.205 27);
-  --primary-foreground: oklch(0.985 0.007 85);
-  --secondary: oklch(0.935 0.014 80);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.96 0.02 27);
   --secondary-foreground: var(--ink);
-  --muted: oklch(0.935 0.014 80);
-  --muted-foreground: oklch(0.47 0.015 60);
-  --accent: oklch(0.92 0.03 30);
-  --accent-foreground: oklch(0.38 0.15 27);
+  --muted: oklch(0.96 0.02 27);
+  --muted-foreground: oklch(0.45 0.03 27);
+  --accent: oklch(0.93 0.05 27);
+  --accent-foreground: oklch(0.42 0.16 27);
   --destructive: oklch(0.55 0.22 27);
-  --destructive-foreground: oklch(0.985 0.007 85);
-  --border: oklch(0.86 0.014 75);
-  --rule: var(--ink);
-  --input: oklch(0.86 0.014 75);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.9 0.02 27);
+  --rule: var(--primary);
+  --input: oklch(0.9 0.02 27);
   --ring: oklch(0.54 0.205 27);
-  --masthead: var(--ink);
-  --masthead-foreground: var(--paper);
+  --masthead: var(--primary);
+  --masthead-foreground: oklch(1 0 0);
   --chart-1: oklch(0.54 0.205 27);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);

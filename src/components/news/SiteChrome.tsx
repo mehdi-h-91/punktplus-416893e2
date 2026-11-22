@@ -10,10 +10,10 @@ function Today() {
   return <span suppressHydrationWarning>{date ?? "\u00a0"}</span>;
 }
 
-export function Wordmark({ className }: { className?: string }) {
+export function Wordmark({ className, dotClassName = "text-primary" }: { className?: string; dotClassName?: string }) {
   return (
     <span className={className}>
-      Punkt<span className="text-primary">.</span>
+      Punkt<span className={dotClassName}>.</span>
     </span>
   );
 }
@@ -30,19 +30,26 @@ export function SiteHeader() {
           </Link>
         </div>
       </div>
-      <div className="mx-auto max-w-7xl px-4 pb-3 pt-6 text-center md:pt-8">
-        <Link to="/" aria-label="Punkt – Startseite" className="inline-block">
-          <Wordmark className="headline block text-6xl font-bold tracking-tight md:text-8xl" />
-        </Link>
-        <p className="meta mt-1 uppercase tracking-[0.3em]">Das Wichtigste. Auf den Punkt.</p>
+      <div className="bg-primary text-primary-foreground">
+        <div className="mx-auto max-w-7xl px-4 pb-4 pt-6 text-center md:pt-8">
+          <Link to="/" aria-label="Punkt – Startseite" className="inline-block">
+            <Wordmark
+              className="headline block text-6xl font-bold tracking-tight md:text-8xl"
+              dotClassName="text-primary-foreground"
+            />
+          </Link>
+          <p className="meta mt-1 uppercase tracking-[0.3em] text-primary-foreground/80">
+            Das Wichtigste. Auf den Punkt.
+          </p>
+        </div>
       </div>
-      <nav aria-label="Ressorts" className="sticky top-0 z-30 border-y border-foreground bg-background/95 backdrop-blur">
+      <nav aria-label="Ressorts" className="sticky top-0 z-30 border-b border-primary bg-background/95 backdrop-blur">
         <ul className="no-scrollbar mx-auto flex max-w-7xl gap-1 overflow-x-auto px-2 md:justify-center">
           <li>
             <Link
               to="/"
               activeOptions={{ exact: true }}
-              className="block whitespace-nowrap px-3 py-3 text-sm font-semibold transition-colors hover:text-primary data-[status=active]:text-primary"
+              className="block whitespace-nowrap px-3 py-3 text-sm font-semibold transition-colors hover:text-primary data-[status=active]:text-primary data-[status=active]:underline data-[status=active]:underline-offset-4"
             >
               Startseite
             </Link>
@@ -52,7 +59,7 @@ export function SiteHeader() {
               <Link
                 to="/ressort/$slug"
                 params={{ slug: r.slug }}
-                className="block whitespace-nowrap px-3 py-3 text-sm font-semibold transition-colors hover:text-primary data-[status=active]:text-primary"
+                className="block whitespace-nowrap px-3 py-3 text-sm font-semibold transition-colors hover:text-primary data-[status=active]:text-primary data-[status=active]:underline data-[status=active]:underline-offset-4"
               >
                 {r.name}
               </Link>
