@@ -218,6 +218,52 @@ function firstParagraph(html: string): string | null {
   return null;
 }
 
+export const ARTICLE_TEXT_LIMIT = 1400;
+
+const SKIP_PARAGRAPH =
+  /cookie|javascript|newsletter|abonn|datenschutz|©|werbung|anzeige|lesen sie auch|mehr zum thema|jetzt registrieren|einloggen|zustimmen/i;
+
+/** Body paragraphs of the outlet's page, together at most `limit` characters (the last one cut at a word). */
+export function articleParagraphs(html: string, limit = ARTICLE_TEXT_LIMIT): string[] {
+  const body = html.replace(/<(script|style|nav|header|footer|aside|figure|form)[\s\S]*?<\/\1>/gi, " ");
+  const out: string[] = [];
+  const seen = new Set<string>();
+  let used = 0;
+  for (const m of body.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)) {
+    const t = cleanText(m[1] ?? "");
+    if (t.length < 60 || SKIP_PARAGRAPH.test(t) || seen.has(t)) continue;
+    seen.add(t);
+    const room = limit - used;
+    if (room < 60) break;
+    if (t.length <= room) {
+      out.push(t);
+      used += t.length;
+    } else {
+      out.push(`${t.slice(0, room - 2).replace(/\s+\S*$/, "")} …`);
+      break;
+    }
+  }
+  return out;
+}
+
+const articleTextCache = new Map<string, string[]>();
+
+/** Up to 1400 characters of the article's own text, read from the outlet's page when it is opened. */
+export async function loadArticleText(link: string): Promise<string[]> {
+  const cached = articleTextCache.get(link);
+  if (cached) return cached;
+  let paragraphs: string[] = [];
+  try {
+    const res = await fetchWithTimeout(link, 6000);
+    if (res.ok) paragraphs = articleParagraphs((await res.text()).slice(0, 400_000));
+  } catch {
+    // outlet unreachable; the page falls back to the short text
+  }
+  if (articleTextCache.size > 500) articleTextCache.clear();
+  articleTextCache.set(link, paragraphs);
+  return paragraphs;
+}
+
 /** Reads the preview photo and summary that the article page itself publishes. */
 async function loadPageMeta(link: string): Promise<PageMeta> {
   const cached = pageMetaCache.get(link);

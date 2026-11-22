@@ -50,6 +50,8 @@ function ArticlePage() {
   const { data } = useSuspenseQuery(articleQuery(id));
   if (!data) return null;
   const { article, related } = data;
+  const lead = article.teaser.slice(0, 50);
+  const paragraphs = data.text.filter((p) => !lead || !p.startsWith(lead));
   const ressort = getRessort(article.ressort);
 
   return (
@@ -75,6 +77,14 @@ function ArticlePage() {
           </p>
         ) : (
           <p className="lede mt-8 text-muted-foreground">Für diese Meldung liegt noch keine Zusammenfassung vor.</p>
+        )}
+
+        {paragraphs.length > 0 && (
+          <div className="mt-6 space-y-5 text-lg leading-relaxed text-foreground/90">
+            {paragraphs.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+          </div>
         )}
 
         <AdSlot placement="article" className="mt-10" />
