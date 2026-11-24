@@ -15,13 +15,13 @@ export const Route = createFileRoute("/ressort/$slug")({
   head: ({ loaderData }) => {
     const name = loaderData?.ressort.name ?? "Ressort";
     const description = loaderData
-      ? `${loaderData.ressort.name}: ${loaderData.ressort.description} – aktuelle Meldungen österreichischer Medien bei Punkt.`
-      : "Aktuelle Meldungen bei Punkt.";
+      ? `${loaderData.ressort.name}: ${loaderData.ressort.description} – aktuelle Meldungen österreichischer Medien bei Punktplus.at.`
+      : "Aktuelle Meldungen bei Punktplus.at.";
     return {
       meta: [
-        { title: `${name} – Punkt` },
+        { title: `${name} – Punktplus.at` },
         { name: "description", content: description },
-        { property: "og:title", content: `${name} – Punkt` },
+        { property: "og:title", content: `${name} – Punktplus.at` },
         { property: "og:description", content: description },
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary_large_image" },

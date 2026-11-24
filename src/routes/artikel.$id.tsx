@@ -17,11 +17,11 @@ export const Route = createFileRoute("/artikel/$id")({
   },
   head: ({ loaderData }) => {
     if (!loaderData) {
-      return { meta: [{ title: "Meldung nicht verfügbar – Punkt" }, { name: "robots", content: "noindex" }] };
+      return { meta: [{ title: "Meldung nicht verfügbar – Punktplus.at" }, { name: "robots", content: "noindex" }] };
     }
-    const description = loaderData.teaser.slice(0, 160) || "Meldung bei Punkt – Nachrichten aus Österreich.";
+    const description = loaderData.teaser.slice(0, 160) || "Meldung bei Punktplus.at – Nachrichten aus Österreich.";
     const meta = [
-      { title: `${loaderData.title} – Punkt` },
+      { title: `${loaderData.title} – Punktplus.at` },
       { name: "description", content: description },
       { property: "og:title", content: loaderData.title },
       { property: "og:description", content: description },

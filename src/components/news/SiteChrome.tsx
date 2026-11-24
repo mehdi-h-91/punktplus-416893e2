@@ -13,7 +13,8 @@ function Today() {
 export function Wordmark({ className, dotClassName = "text-primary" }: { className?: string; dotClassName?: string }) {
   return (
     <span className={className}>
-      Punkt<span className={dotClassName}>.</span>
+      Punkt<span className="font-normal">plus</span>
+      <span className={dotClassName}>.at</span>
     </span>
   );
 }
@@ -24,7 +25,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-30 bg-primary text-primary-foreground shadow-md">
       <div className="mx-auto flex max-w-7xl items-center gap-4 px-4">
-        <Link to="/" aria-label="Punkt – Startseite" className="shrink-0 py-2">
+        <Link to="/" aria-label="Punktplus.at – Startseite" className="shrink-0 py-2">
           <Wordmark className="headline block text-3xl italic tracking-tight" dotClassName="text-primary-foreground" />
         </Link>
         <nav aria-label="Ressorts" className="min-w-0 flex-1">
@@ -53,9 +54,9 @@ export function SiteFooter() {
     <footer className="mt-20 bg-masthead text-masthead-foreground">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <Wordmark className="headline text-5xl font-bold" />
+          <Wordmark className="headline text-5xl font-bold" dotClassName="text-masthead-foreground" />
           <p className="mt-3 max-w-sm text-sm opacity-75">
-            Punkt sammelt laufend die Schlagzeilen österreichischer Redaktionen. Jede Meldung führt zum
+            Punktplus.at sammelt laufend die Schlagzeilen österreichischer Redaktionen. Jede Meldung führt zum
             vollständigen Originalartikel.
           </p>
         </div>

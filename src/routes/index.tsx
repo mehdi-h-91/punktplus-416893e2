@@ -10,13 +10,13 @@ import type { Article } from "@/lib/news/types";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Punkt – Nachrichten aus Österreich, auf den Punkt" },
+      { title: "Punktplus.at – Nachrichten aus Österreich, auf den Punkt" },
       {
         name: "description",
         content:
           "Aktuelle Nachrichten von ORF, Der Standard, Die Presse, Kurier, Kleine Zeitung, Salzburger Nachrichten und APA-OTS auf einen Blick.",
       },
-      { property: "og:title", content: "Punkt – Nachrichten aus Österreich" },
+      { property: "og:title", content: "Punktplus.at – Nachrichten aus Österreich" },
       { property: "og:description", content: "Die wichtigsten Meldungen österreichischer Medien auf einen Blick." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -75,7 +75,7 @@ function HomePage() {
       <Ticker articles={articles.slice(0, 12)} />
       <div className="mx-auto max-w-7xl px-4 pt-8">
         <AdSlot placement="top" className="mb-8" />
-        <h1 className="sr-only">Punkt – aktuelle Nachrichten aus Österreich</h1>
+        <h1 className="sr-only">Punktplus.at – aktuelle Nachrichten aus Österreich</h1>
         <section className="grid gap-5 md:grid-cols-3">
           <div className="md:col-span-2">{lead && <LeadStory article={lead} />}</div>
           {second.map((a) => (

@@ -83,9 +83,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Punkt – Nachrichten aus Österreich" },
-      { name: "description", content: "Punkt bündelt die aktuellen Meldungen österreichischer Medien – auf den Punkt gebracht." },
-      { property: "og:site_name", content: "Punkt" },
+      { title: "Punktplus.at – Nachrichten aus Österreich" },
+      { name: "description", content: "Punktplus.at bündelt die aktuellen Meldungen österreichischer Medien – auf den Punkt gebracht." },
+      { property: "og:site_name", content: "Punktplus.at" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       ...(adsEnabled ? [{ name: "google-adsense-account", content: ADSENSE_CLIENT }] : []),
