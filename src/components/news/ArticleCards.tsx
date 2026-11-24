@@ -19,40 +19,27 @@ function Kicker({ article }: { article: Article }) {
   return <span className="kicker">{getRessort(article.ressort)?.name}</span>;
 }
 
-export function LeadStory({ article }: { article: Article }) {
+function OverlayCard({ article, big, eager }: { article: Article; big?: boolean; eager?: boolean }) {
   return (
-    <Link to="/artikel/$id" params={{ id: article.id }} className="group block">
-      <ArticleImage article={article} eager />
-      <div className="mt-4">
-        <Kicker article={article} />
-        <h2 className="headline mt-2 text-3xl md:text-5xl">
-          <span className="story-link">{article.title}</span>
-        </h2>
-        {article.teaser && <p className="lede mt-3 text-foreground/85">{article.teaser}</p>}
-        <Meta article={article} className="mt-3" />
+    <Link to="/artikel/$id" params={{ id: article.id }} className="group relative block h-full overflow-hidden">
+      <ArticleImage article={article} {...(eager ? { eager } : {})} className="h-full [&_.photo]:h-full" />
+      <div className="overlay-shade pointer-events-none absolute inset-0" />
+      <span className="badge-red absolute right-3 top-3">{getRessort(article.ressort)?.name}</span>
+      <div className="absolute inset-x-0 bottom-0 p-4 text-primary-foreground">
+        <h2 className={cn("headline", big ? "text-2xl md:text-4xl" : "line-clamp-3 text-lg")}>{article.title}</h2>
+        {big && article.teaser && <p className="mt-2 line-clamp-2 text-sm opacity-90">{article.teaser}</p>}
+        <p className="mt-1 text-xs opacity-75">{article.sourceName} · {formatStamp(article.publishedAt)}</p>
       </div>
     </Link>
   );
 }
 
-export function StoryCard({ article, size = "md" }: { article: Article; size?: "sm" | "md" }) {
-  return (
-    <Link to="/artikel/$id" params={{ id: article.id }} className="group block">
-      <ArticleImage article={article} />
-      <div className="mt-3">
-        <Kicker article={article} />
-        <h3 className={cn("headline mt-1", size === "md" ? "text-xl md:text-2xl" : "text-lg")}>
-          <span className="story-link">{article.title}</span>
-        </h3>
-        {article.teaser && (
-          <p className={cn("mt-2 text-sm leading-relaxed text-foreground/75", size === "md" ? "line-clamp-3" : "line-clamp-2")}>
-            {article.teaser}
-          </p>
-        )}
-        <Meta article={article} className="mt-2" />
-      </div>
-    </Link>
-  );
+export function LeadStory({ article }: { article: Article }) {
+  return <OverlayCard article={article} big eager />;
+}
+
+export function StoryCard({ article }: { article: Article; size?: "sm" | "md" }) {
+  return <OverlayCard article={article} />;
 }
 
 export function StoryRow({ article }: { article: Article }) {
@@ -95,11 +82,8 @@ export function LatestList({ articles }: { articles: Article[] }) {
 
 export function SectionHeading({ title, to }: { title: string; to?: string }) {
   return (
-    <div className="rule-thick flex items-baseline justify-between pt-2">
-      <h2 className="headline text-2xl">
-        {title}
-        <span className="text-primary">.</span>
-      </h2>
+    <div className="flex items-center justify-between border-b-2 border-primary">
+      <h2 className="headline bg-primary px-4 py-1.5 text-lg uppercase text-primary-foreground">{title}</h2>
       {to && (
         <Link to="/ressort/$slug" params={{ slug: to }} className="kicker hover:underline">
           Alle Meldungen →

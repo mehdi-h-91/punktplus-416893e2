@@ -19,54 +19,31 @@ export function Wordmark({ className, dotClassName = "text-primary" }: { classNa
 }
 
 export function SiteHeader() {
+  const link =
+    "block whitespace-nowrap px-3 py-4 text-[1.05rem] font-display transition-colors hover:bg-primary-foreground/15 data-[status=active]:bg-primary-foreground/20";
   return (
-    <header className="bg-background">
-      <div className="border-b border-border">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 meta">
+    <header className="sticky top-0 z-30 bg-primary text-primary-foreground shadow-md">
+      <div className="mx-auto flex max-w-7xl items-center gap-4 px-4">
+        <Link to="/" aria-label="Punkt – Startseite" className="shrink-0 py-2">
+          <Wordmark className="headline block text-3xl italic tracking-tight" dotClassName="text-primary-foreground" />
+        </Link>
+        <nav aria-label="Ressorts" className="min-w-0 flex-1">
+          <ul className="no-scrollbar flex overflow-x-auto">
+            {RESSORTS.map((r) => (
+              <li key={r.slug}>
+                <Link to="/ressort/$slug" params={{ slug: r.slug }} className={link}>
+                  {r.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="hidden shrink-0 text-right text-xs leading-tight lg:block">
           <Today />
-          <span className="hidden sm:inline">Nachrichten aus Österreichs Redaktionen</span>
-          <Link to="/quellen" className="font-semibold text-foreground hover:text-primary">
-            Quellen
-          </Link>
+          <br />
+          <Link to="/quellen" className="font-semibold hover:underline">Quellen</Link>
         </div>
       </div>
-      <div className="bg-primary text-primary-foreground">
-        <div className="mx-auto max-w-7xl px-4 pb-4 pt-6 text-center md:pt-8">
-          <Link to="/" aria-label="Punkt – Startseite" className="inline-block">
-            <Wordmark
-              className="headline block text-6xl font-bold tracking-tight md:text-8xl"
-              dotClassName="text-primary-foreground"
-            />
-          </Link>
-          <p className="meta mt-1 uppercase tracking-[0.3em] text-primary-foreground/80">
-            Das Wichtigste. Auf den Punkt.
-          </p>
-        </div>
-      </div>
-      <nav aria-label="Ressorts" className="sticky top-0 z-30 border-b border-primary bg-background/95 backdrop-blur">
-        <ul className="no-scrollbar mx-auto flex max-w-7xl gap-1 overflow-x-auto px-2 md:justify-center">
-          <li>
-            <Link
-              to="/"
-              activeOptions={{ exact: true }}
-              className="block whitespace-nowrap px-3 py-3 text-sm font-semibold transition-colors hover:text-primary data-[status=active]:text-primary data-[status=active]:underline data-[status=active]:underline-offset-4"
-            >
-              Startseite
-            </Link>
-          </li>
-          {RESSORTS.map((r) => (
-            <li key={r.slug}>
-              <Link
-                to="/ressort/$slug"
-                params={{ slug: r.slug }}
-                className="block whitespace-nowrap px-3 py-3 text-sm font-semibold transition-colors hover:text-primary data-[status=active]:text-primary data-[status=active]:underline data-[status=active]:underline-offset-4"
-              >
-                {r.name}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
     </header>
   );
 }
@@ -83,7 +60,7 @@ export function SiteFooter() {
           </p>
         </div>
         <div>
-          <p className="kicker">Ressorts</p>
+          <p className="kicker text-primary-foreground!">Ressorts</p>
           <ul className="mt-3 grid grid-cols-2 gap-y-1.5 text-sm">
             {RESSORTS.map((r) => (
               <li key={r.slug}>
@@ -95,7 +72,7 @@ export function SiteFooter() {
           </ul>
         </div>
         <div>
-          <p className="kicker">Quellen</p>
+          <p className="kicker text-primary-foreground!">Quellen</p>
           <ul className="mt-3 space-y-1.5 text-sm">
             {SOURCES.map((s) => (
               <li key={s.id}>

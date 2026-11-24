@@ -29,7 +29,7 @@ export const Route = createFileRoute("/")({
 function pickTop(articles: Article[]) {
   const withPhoto = articles.filter((a) => a.imageKind === "source" && a.sourceId !== "ots" && a.teaser.length > 40);
   const lead = withPhoto[0] ?? articles[0];
-  const second = withPhoto.filter((a) => a.id !== lead?.id && a.ressort !== lead?.ressort).slice(0, 3);
+  const second = withPhoto.filter((a) => a.id !== lead?.id && a.ressort !== lead?.ressort).slice(0, 4);
   return { lead, second };
 }
 
@@ -76,22 +76,18 @@ function HomePage() {
       <div className="mx-auto max-w-7xl px-4 pt-8">
         <AdSlot placement="top" className="mb-8" />
         <h1 className="sr-only">Punkt – aktuelle Nachrichten aus Österreich</h1>
-        <section className="grid gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-6">{lead && <LeadStory article={lead} />}</div>
-          <div className="grid content-start gap-8 sm:grid-cols-2 lg:col-span-3 lg:grid-cols-1 lg:border-l lg:border-border lg:pl-8">
-            {second.map((a) => (
-              <StoryCard key={a.id} article={a} size="sm" />
-            ))}
-          </div>
-          <aside className="lg:col-span-3 lg:border-l lg:border-border lg:pl-8">
-            <div className="rule-thick pt-2">
-              <h2 className="headline text-xl">
-                Neueste Meldungen<span className="text-primary">.</span>
-              </h2>
-            </div>
+        <section className="grid gap-5 md:grid-cols-3">
+          <div className="md:col-span-2">{lead && <LeadStory article={lead} />}</div>
+          {second.map((a) => (
+            <StoryCard key={a.id} article={a} />
+          ))}
+        </section>
+        <section className="mt-12 grid gap-8 lg:grid-cols-3">
+          <div className="lg:col-span-2">
+            <SectionHeading title="Neueste Meldungen" />
             <LatestList articles={latest} />
-            <AdSlot placement="sidebar" className="mt-8" />
-          </aside>
+          </div>
+          <AdSlot placement="sidebar" />
         </section>
 
         {RESSORTS.filter((r) => articles.some((a) => a.ressort === r.slug && !shown.has(a.id))).map((r, index) => {
@@ -101,7 +97,7 @@ function HomePage() {
               {index > 0 && index % 3 === 0 && <AdSlot placement="feed" className="mt-14" />}
               <section className="mt-14">
                 <SectionHeading title={r.name} to={r.slug} />
-                <div className="mt-5 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                   {items.map((a) => (
                     <StoryCard key={a.id} article={a} size="sm" />
                   ))}
