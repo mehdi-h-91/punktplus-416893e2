@@ -82,14 +82,6 @@ function HomePage() {
             <StoryCard key={a.id} article={a} />
           ))}
         </section>
-        <section className="mt-12 grid gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2">
-            <SectionHeading title="Neueste Meldungen" />
-            <LatestList articles={latest} />
-          </div>
-          <AdSlot placement="sidebar" />
-        </section>
-
         {RESSORTS.filter((r) => articles.some((a) => a.ressort === r.slug && !shown.has(a.id))).map((r, index) => {
           const items = articles.filter((a) => a.ressort === r.slug && !shown.has(a.id)).slice(0, 4);
           return (
@@ -106,6 +98,13 @@ function HomePage() {
             </Fragment>
           );
         })}
+        <section className="mt-12 grid gap-8 lg:grid-cols-3">
+          <div className="lg:col-span-2">
+            <SectionHeading title="Neueste Meldungen" />
+            <LatestList articles={latest} />
+          </div>
+          <AdSlot placement="sidebar" />
+        </section>
       </div>
     </>
   );
