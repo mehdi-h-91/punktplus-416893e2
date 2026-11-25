@@ -3,6 +3,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { ExternalLink } from "lucide-react";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { ArticleImage } from "@/components/news/ArticleImage";
+import { ShareButtons } from "@/components/news/ShareButtons";
 import { StoryCard } from "@/components/news/ArticleCards";
 import { Button } from "@/components/ui/button";
 import { formatStamp } from "@/lib/news/format";
@@ -86,6 +87,8 @@ function ArticlePage() {
             ))}
           </div>
         )}
+
+        <ShareButtons title={article.title} />
 
         <AdSlot placement="article" className="mt-10" />
 
