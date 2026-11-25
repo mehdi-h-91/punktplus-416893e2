@@ -4,10 +4,10 @@ import { SOURCES } from "@/lib/news/sources";
 export const Route = createFileRoute("/quellen")({
   head: () => ({
     meta: [
-      { title: "Quellen – Punktplus.at" },
-      { name: "description", content: "Aus diesen österreichischen Medien und Agenturen bezieht Punktplus.at seine Meldungen." },
-      { property: "og:title", content: "Quellen – Punktplus.at" },
-      { property: "og:description", content: "Die österreichischen Redaktionen hinter den Meldungen bei Punktplus.at." },
+      { title: "Quellen – Punktplus.eu" },
+      { name: "description", content: "Aus diesen österreichischen Medien und Agenturen bezieht Punktplus.eu seine Meldungen." },
+      { property: "og:title", content: "Quellen – Punktplus.eu" },
+      { property: "og:description", content: "Die österreichischen Redaktionen hinter den Meldungen bei Punktplus.eu." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -23,7 +23,7 @@ function SourcesPage() {
           Quellen<span className="text-primary">.</span>
         </h1>
         <p className="lede mt-4 text-foreground/80">
-          Punktplus.at liest laufend die öffentlichen Nachrichten-Feeds österreichischer Medien und der Austria Presse
+          Punktplus.eu liest laufend die öffentlichen Nachrichten-Feeds österreichischer Medien und der Austria Presse
           Agentur. Zu jeder Meldung zeigen wir Titel, Kurztext und Foto – der ganze Artikel bleibt bei der Redaktion.
         </p>
       </header>
