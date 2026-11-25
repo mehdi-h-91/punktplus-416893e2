@@ -1,6 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { LeadStory, StoryCard, StoryRow } from "@/components/news/ArticleCards";
+import { ShareButtons } from "@/components/news/ShareButtons";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { ressortQuery } from "@/lib/news/queries";
 import { getRessort } from "@/lib/news/ressorts";
@@ -47,6 +48,10 @@ function RessortPage() {
         </h1>
         <p className="mt-2 text-muted-foreground">{ressort.description}</p>
       </header>
+
+      <div className="mt-5 border-y border-border py-3">
+        <ShareButtons compact title={`${ressort.name} – Punktplus.eu`} />
+      </div>
 
       <AdSlot placement="top" className="mt-8" />
 

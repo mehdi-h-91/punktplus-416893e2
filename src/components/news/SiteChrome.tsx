@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { RESSORTS } from "@/lib/news/ressorts";
 import { SOURCES } from "@/lib/news/sources";
 import { formatFullDate } from "@/lib/news/format";
+import { SocialIconRow } from "./SocialIcons";
 
 function Today() {
   const [date, setDate] = useState<string | null>(null);
@@ -44,6 +45,21 @@ export function SiteHeader() {
           <br />
           <Link to="/quellen" className="font-semibold hover:underline">Quellen</Link>
         </div>
+        <SocialIconRow
+          className="hidden shrink-0 items-center gap-1.5 md:flex"
+          buttonClassName="flex h-8 w-8 items-center justify-center border border-primary-foreground/35 transition-colors hover:bg-primary-foreground/20"
+          iconClassName="h-4 w-4"
+        />
+      </div>
+      <div className="border-t border-primary-foreground/20 md:hidden">
+        <div className="mx-auto flex max-w-7xl items-center gap-1.5 overflow-x-auto px-4 py-1.5">
+          <span className="kicker text-primary-foreground! mr-1 shrink-0">Folgen Sie uns</span>
+          <SocialIconRow
+            className="flex shrink-0 items-center gap-1.5"
+            buttonClassName="flex h-7 w-7 items-center justify-center border border-primary-foreground/35 transition-colors hover:bg-primary-foreground/20"
+            iconClassName="h-3.5 w-3.5"
+          />
+        </div>
       </div>
     </header>
   );
@@ -59,6 +75,12 @@ export function SiteFooter() {
             Punktplus.eu sammelt laufend die Schlagzeilen österreichischer Redaktionen. Jede Meldung führt zum
             vollständigen Originalartikel.
           </p>
+          <p className="kicker text-primary-foreground! mt-6">Folgen Sie uns</p>
+          <SocialIconRow
+            className="mt-3 flex flex-wrap gap-2"
+            buttonClassName="flex h-9 w-9 items-center justify-center border border-masthead-foreground/35 transition-colors hover:bg-masthead-foreground/20"
+            iconClassName="h-4 w-4"
+          />
         </div>
         <div>
           <p className="kicker text-primary-foreground!">Ressorts</p>

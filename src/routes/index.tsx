@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Fragment } from "react";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { LatestList, LeadStory, SectionHeading, StoryCard } from "@/components/news/ArticleCards";
+import { ShareButtons } from "@/components/news/ShareButtons";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { newsQuery } from "@/lib/news/queries";
 import { RESSORTS } from "@/lib/news/ressorts";
@@ -73,6 +74,11 @@ function HomePage() {
   return (
     <>
       <Ticker articles={articles.slice(0, 12)} />
+      <div className="border-b border-border bg-card">
+        <div className="mx-auto max-w-7xl px-4 py-2.5">
+          <ShareButtons compact title="Punktplus.eu – Nachrichten aus Österreich" />
+        </div>
+      </div>
       <div className="mx-auto max-w-7xl px-4 pt-8">
         <AdSlot placement="top" className="mb-8" />
         <h1 className="sr-only">Punktplus.eu – aktuelle Nachrichten aus Österreich</h1>
