@@ -10,7 +10,9 @@ export const Route = createFileRoute("/quellen")({
       { property: "og:description", content: "Die österreichischen Redaktionen hinter den Meldungen bei Punktplus.eu." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:url", content: "https://www.punktplus.eu/quellen" },
     ],
+    links: [{ rel: "canonical", href: "https://www.punktplus.eu/quellen" }],
   }),
   component: SourcesPage,
 });

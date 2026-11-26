@@ -13,7 +13,8 @@ export const Route = createFileRoute("/ressort/$slug")({
     await context.queryClient.ensureQueryData(ressortQuery(ressort.slug));
     return { ressort };
   },
-  head: ({ loaderData }) => {
+  head: ({ loaderData, params }) => {
+    const url = `https://www.punktplus.eu/ressort/${params.slug}`;
     const name = loaderData?.ressort.name ?? "Ressort";
     const description = loaderData
       ? `${loaderData.ressort.name}: ${loaderData.ressort.description} – aktuelle Meldungen österreichischer Medien bei Punktplus.eu.`
@@ -26,7 +27,9 @@ export const Route = createFileRoute("/ressort/$slug")({
         { property: "og:description", content: description },
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary_large_image" },
+        { property: "og:url", content: url },
       ],
+      links: [{ rel: "canonical", href: url }],
     };
   },
   component: RessortPage,

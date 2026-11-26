@@ -16,7 +16,8 @@ export const Route = createFileRoute("/artikel/$id")({
     if (!data) throw notFound();
     return { title: data.article.title, teaser: data.article.teaser, image: data.article.image };
   },
-  head: ({ loaderData }) => {
+  head: ({ loaderData, params }) => {
+    const url = `https://www.punktplus.eu/artikel/${params.id}`;
     if (!loaderData) {
       return { meta: [{ title: "Meldung nicht verfügbar – Punktplus.eu" }, { name: "robots", content: "noindex" }] };
     }
@@ -28,11 +29,12 @@ export const Route = createFileRoute("/artikel/$id")({
       { property: "og:description", content: description },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:url", content: url },
     ];
     if (loaderData.image?.startsWith("https://")) {
       meta.push({ property: "og:image", content: loaderData.image }, { name: "twitter:image", content: loaderData.image });
     }
-    return { meta };
+    return { meta, links: [{ rel: "canonical", href: url }] };
   },
   notFoundComponent: () => (
     <div className="mx-auto max-w-xl px-4 py-24 text-center">
