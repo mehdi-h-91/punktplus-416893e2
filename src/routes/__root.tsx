@@ -105,6 +105,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap",
       },
+      // Tells Google where the sitemap is, so it can index every page from it.
+      {
+        rel: "sitemap",
+        type: "application/xml",
+        href: "https://www.punktplus.eu/sitemap.xml",
+      },
     ],
   }),
   shellComponent: RootShell,
