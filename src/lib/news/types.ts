@@ -34,6 +34,8 @@ export interface Article {
   id: string;
   title: string;
   teaser: string;
+  /** Rewritten body paragraphs (only for articles published by our editorial pipeline). */
+  paragraphs?: string[];
   link: string;
   sourceId: string;
   sourceName: string;
@@ -42,7 +44,7 @@ export interface Article {
   /** Photo from the source, or null when the source has none. */
   image: string | null;
   /** Where `image` came from: the outlet itself, or a photo archive search on the article's terms. */
-  imageKind: "source" | "search" | null;
+  imageKind: "source" | "search" | "ai" | null;
   /** Photographer/licence line for archive photos. */
   imageCredit: string | null;
   /** Topic photo matching the text; shown when `image` is null or fails to load. */
