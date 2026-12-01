@@ -13,7 +13,9 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdsDottxtRouteImport } from './routes/ads[.]txt'
 import { Route as QuellenRouteImport } from './routes/quellen'
 import { Route as ArtikelIdRouteImport } from './routes/artikel.$id'
+import { Route as BildIdRouteImport } from './routes/bild.$id'
 import { Route as RessortSlugRouteImport } from './routes/ressort.$slug'
+import { Route as ApiPublicEditorialRouteImport } from './routes/api/public/editorial'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -35,9 +37,19 @@ const ArtikelIdRoute = ArtikelIdRouteImport.update({
   path: '/artikel/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BildIdRoute = BildIdRouteImport.update({
+  id: '/bild/$id',
+  path: '/bild/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RessortSlugRoute = RessortSlugRouteImport.update({
   id: '/ressort/$slug',
   path: '/ressort/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicEditorialRoute = ApiPublicEditorialRouteImport.update({
+  id: '/api/public/editorial',
+  path: '/api/public/editorial',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -46,14 +58,18 @@ export interface FileRoutesByFullPath {
   '/ads.txt': typeof AdsDottxtRoute
   '/quellen': typeof QuellenRoute
   '/artikel/$id': typeof ArtikelIdRoute
+  '/bild/$id': typeof BildIdRoute
   '/ressort/$slug': typeof RessortSlugRoute
+  '/api/public/editorial': typeof ApiPublicEditorialRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/ads.txt': typeof AdsDottxtRoute
   '/quellen': typeof QuellenRoute
   '/artikel/$id': typeof ArtikelIdRoute
+  '/bild/$id': typeof BildIdRoute
   '/ressort/$slug': typeof RessortSlugRoute
+  '/api/public/editorial': typeof ApiPublicEditorialRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -61,20 +77,38 @@ export interface FileRoutesById {
   '/ads.txt': typeof AdsDottxtRoute
   '/quellen': typeof QuellenRoute
   '/artikel/$id': typeof ArtikelIdRoute
+  '/bild/$id': typeof BildIdRoute
   '/ressort/$slug': typeof RessortSlugRoute
+  '/api/public/editorial': typeof ApiPublicEditorialRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/ads.txt' | '/quellen' | '/artikel/$id' | '/ressort/$slug'
+  fullPaths:
+    | '/'
+    | '/ads.txt'
+    | '/quellen'
+    | '/artikel/$id'
+    | '/bild/$id'
+    | '/ressort/$slug'
+    | '/api/public/editorial'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/ads.txt' | '/quellen' | '/artikel/$id' | '/ressort/$slug'
+  to:
+    | '/'
+    | '/ads.txt'
+    | '/quellen'
+    | '/artikel/$id'
+    | '/bild/$id'
+    | '/ressort/$slug'
+    | '/api/public/editorial'
   id:
     | '__root__'
     | '/'
     | '/ads.txt'
     | '/quellen'
     | '/artikel/$id'
+    | '/bild/$id'
     | '/ressort/$slug'
+    | '/api/public/editorial'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -82,7 +116,9 @@ export interface RootRouteChildren {
   AdsDottxtRoute: typeof AdsDottxtRoute
   QuellenRoute: typeof QuellenRoute
   ArtikelIdRoute: typeof ArtikelIdRoute
+  BildIdRoute: typeof BildIdRoute
   RessortSlugRoute: typeof RessortSlugRoute
+  ApiPublicEditorialRoute: typeof ApiPublicEditorialRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -115,11 +151,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ArtikelIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/bild/$id': {
+      id: '/bild/$id'
+      path: '/bild/$id'
+      fullPath: '/bild/$id'
+      preLoaderRoute: typeof BildIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ressort/$slug': {
       id: '/ressort/$slug'
       path: '/ressort/$slug'
       fullPath: '/ressort/$slug'
       preLoaderRoute: typeof RessortSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/editorial': {
+      id: '/api/public/editorial'
+      path: '/api/public/editorial'
+      fullPath: '/api/public/editorial'
+      preLoaderRoute: typeof ApiPublicEditorialRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -130,7 +180,9 @@ const rootRouteChildren: RootRouteChildren = {
   AdsDottxtRoute: AdsDottxtRoute,
   QuellenRoute: QuellenRoute,
   ArtikelIdRoute: ArtikelIdRoute,
+  BildIdRoute: BildIdRoute,
   RessortSlugRoute: RessortSlugRoute,
+  ApiPublicEditorialRoute: ApiPublicEditorialRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

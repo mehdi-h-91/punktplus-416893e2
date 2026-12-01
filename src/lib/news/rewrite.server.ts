@@ -1,4 +1,4 @@
-import { generateResponse, GatewayError } from "@lovable.dev/ai-gateway";
+import { streamResponse, GatewayError } from "@lovable.dev/ai-gateway";
 import { z } from "zod";
 import { validateRewrite, type RewrittenText, type SourceText } from "./editorial";
 
@@ -13,7 +13,7 @@ Die id muss exakt unverändert bleiben. Gib für JEDE Eingabemeldung genau ein E
 export async function rewriteBatch(sources: SourceText[]): Promise<RewrittenText[]> {
   if (!sources.length) return [];
   try {
-    const response = await generateResponse({
+    const stream = await streamResponse({
       model: "openai/gpt-6-astra",
       instructions: INSTRUCTIONS,
       input: JSON.stringify(sources),
@@ -40,9 +40,10 @@ export async function rewriteBatch(sources: SourceText[]): Promise<RewrittenText
         },
       },
     });
-    const json = response.output.flatMap((item) => item.type === "message"
-      ? item.content.flatMap((content) => content.type === "output_text" ? [content.text] : [])
-      : []).join("");
+    let json = "";
+    for await (const event of stream) {
+      if (event.type === "response.output_text.delta" && "delta" in event) json += String(event.delta);
+    }
     const parsed = responseSchema.parse(JSON.parse(json));
     const results: RewrittenText[] = [];
     const seen = new Set<string>();

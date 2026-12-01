@@ -14,7 +14,61 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      editorial_articles: {
+        Row: {
+          created_at: string
+          error: string | null
+          fallback_image: string
+          id: string
+          image_path: string | null
+          link: string
+          paragraphs: string[]
+          published_at: string
+          ressort: string
+          source_id: string
+          source_name: string
+          status: string
+          teaser: string
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          error?: string | null
+          fallback_image?: string
+          id: string
+          image_path?: string | null
+          link: string
+          paragraphs?: string[]
+          published_at: string
+          ressort: string
+          source_id: string
+          source_name: string
+          status: string
+          teaser?: string
+          title?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          error?: string | null
+          fallback_image?: string
+          id?: string
+          image_path?: string | null
+          link?: string
+          paragraphs?: string[]
+          published_at?: string
+          ressort?: string
+          source_id?: string
+          source_name?: string
+          status?: string
+          teaser?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
