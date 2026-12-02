@@ -37,3 +37,4 @@ use the editor.
 - Lists show title, short text and photo; the article page adds a capped excerpt of the outlet's own paragraphs (`articleParagraphs`, limit in `ARTICLE_TEXT_LIMIT`, covered by `article-text.test.ts`) and always links to the original, because full texts belong to the outlets.
 - Ads: Google AdSense is configured only in `src/lib/ads.ts` (publisher ID + optional unit IDs); `AdSlot` renders units, the root head loads the script and `/ads.txt` is generated from the same ID, so ads switch on/off from one place and preview-only placeholders never reach the published site.
 - Pages read only `editorial_articles` rows with status `ready` (rewritten text + AI photo); the raw feed is input for `/api/public/editorial`, which runs the batch via `waitUntil` because the scheduler hangs up after seconds.
+- Admins are rows in `user_roles` (checked via `has_role`); `/admin` shows `editorial_runs`, which the cron route writes per run.

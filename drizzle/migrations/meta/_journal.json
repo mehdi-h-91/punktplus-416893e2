@@ -8,6 +8,13 @@
       "when": 1796135292579,
       "tag": "0000_create_editorial_articles",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796211936945,
+      "tag": "0001_admin_roles_and_editorial_runs",
+      "breakpoints": true
     }
   ]
 }

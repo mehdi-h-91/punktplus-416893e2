@@ -9,9 +9,19 @@ export const Route = createFileRoute("/api/public/editorial")({
         const denied = await authenticateCronRequest(request);
         if (denied) return denied;
         const { runEditorialBatch } = await import("@/lib/news/pipeline.server");
+        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+        const { data: run } = await supabaseAdmin.from("editorial_runs").insert({}).select("id").single();
+        const finish = (patch: { status: string; published?: number; rejected?: number; images?: number; error?: string | null }) =>
+          run ? supabaseAdmin.from("editorial_runs").update({ ...patch, finished_at: new Date().toISOString() }).eq("id", run.id) : null;
         const job = runEditorialBatch().then(
-          (r) => console.log("Editorial batch", JSON.stringify(r)),
-          (e) => console.error("Editorial batch failed", e),
+          async (r) => {
+            console.log("Editorial batch", JSON.stringify(r));
+            await finish({ status: r.stopped ? "stopped" : "ok", published: r.published, rejected: r.rejected, images: r.images, error: r.stopped });
+          },
+          async (e) => {
+            console.error("Editorial batch failed", e);
+            await finish({ status: "failed", error: String(e instanceof Error ? e.message : e).slice(0, 500) });
+          },
         );
         // The scheduler hangs up after a few seconds; keep the batch running after we answer.
         try {
