@@ -90,6 +90,8 @@ function ArticlePage() {
           </div>
         )}
 
+        <p className="meta mt-6 font-semibold text-foreground">Quelle: {article.sourceName}</p>
+
         <ShareButtons title={article.title} />
 
         <AdSlot placement="article" className="mt-10" />
