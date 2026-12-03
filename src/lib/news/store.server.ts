@@ -2,6 +2,7 @@ import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import { RESSORT_SLUGS } from "./ressorts";
 import type { Article, RessortSlug } from "./types";
+import { getAllArticles, loadPageMeta } from "./feeds.server";
 
 type Row = Database["public"]["Tables"]["editorial_articles"]["Row"];
 const COLUMNS = "id, source_id, source_name, link, published_at, ressort, title, teaser, paragraphs, image_path, fallback_image";
@@ -55,11 +56,26 @@ export async function listArticles(limit: number, ressort?: RessortSlug): Promis
     console.error("Reading articles failed", error.message);
     return [];
   }
-  return data.map(toArticle);
+  return withSourcePhotos(data.map(toArticle));
+}
+
+/** Prefer the outlet's own photo from the (cached) feed; the AI photo stays as fallback. */
+async function withSourcePhotos(list: Article[]): Promise<Article[]> {
+  let feed: Article[] = [];
+  try { feed = await getAllArticles(); } catch { return list; }
+  const byId = new Map(feed.map((a) => [a.id, a]));
+  return Promise.all(list.map(async (a) => {
+    const f = byId.get(a.id);
+    if (f?.image) return { ...a, image: f.image, imageKind: f.imageKind, imageCredit: f.imageCredit ?? a.sourceName };
+    if (a.image) return a;
+    // Not (or no longer) photographed in the feed: read the outlet page's own share photo (cached).
+    const meta = await loadPageMeta(a.link).catch(() => null);
+    return meta?.image ? { ...a, image: meta.image, imageKind: "source" as const, imageCredit: a.sourceName } : a;
+  }));
 }
 
 export async function findArticle(id: string): Promise<Article | null> {
   const { data, error } = await publicClient().from("editorial_articles").select(COLUMNS).eq("id", id).eq("status", "ready").maybeSingle();
   if (error) console.error("Reading article failed", error.message);
-  return data ? toArticle(data) : null;
+  return data ? (await withSourcePhotos([toArticle(data)]))[0]! : null;
 }

@@ -265,7 +265,7 @@ export async function loadArticleText(link: string): Promise<string[]> {
 }
 
 /** Reads the preview photo and summary that the article page itself publishes. */
-async function loadPageMeta(link: string): Promise<PageMeta> {
+export async function loadPageMeta(link: string): Promise<PageMeta> {
   const cached = pageMetaCache.get(link);
   if (cached) return cached;
   let meta: PageMeta = { image: null, description: null };
